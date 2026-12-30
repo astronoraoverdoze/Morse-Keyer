@@ -220,23 +220,24 @@
     }
 
     // spaces
-    function scheduleGapTimers() {
-      clearTimeout(letterTimer);
-      clearTimeout(wordTimer);
+    function scheduleGapTimers(includeWordTimer = true) {
+    clearTimeout(letterTimer);
+    clearTimeout(wordTimer);
 
-      letterTimer = setTimeout(() => {
+    letterTimer = setTimeout(() => {
         if (rawMorse.length > 0 && !rawMorse.endsWith(" ") && !rawMorse.endsWith("/ ")) {
-          rawMorse += " ";
-          updateScreen();
+        rawMorse += " ";
+        updateScreen();
         }
-      }, LETTER_GAP);
+    }, LETTER_GAP);
 
-      wordTimer = setTimeout(() => {
+    if (includeWordTimer) {
+        wordTimer = setTimeout(() => {
         if (rawMorse.endsWith(" ") && !rawMorse.endsWith("/ ")) {
-          rawMorse += "/ ";
-          updateScreen();
+            rawMorse += "/ ";
+            updateScreen();
         }
-      }, WORD_GAP);
+        }, WORD_GAP);
     }
 
     // hold
