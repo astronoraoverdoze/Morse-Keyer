@@ -208,6 +208,10 @@
     </div>
     </details>
     
+    <div style="margin-top: 10px;">
+      <button class="hw-btn" id="wav-btn">EXPORT WAV</button>
+    </div>
+
   <script>
     const MORSE_MAP = {
       ".-": "A", "-...": "B", "-.-.": "C", "-..": "D", ".": "E",
@@ -421,6 +425,105 @@
     }
     e.target.textContent = buttonLabels[themeIndex];
     });
+
+    //audio export
+    document.getElementById("wav-btn").addEventListener("click", () => {
+    const morse = rawMorse.trim();
+    if (!morse) return;
+
+    const sampleRate = 44100;
+    const freq = 620; // Pitch in Hz
+
+    // Timing in seconds (matches your fast keyer feel)
+    const dotSec = 0.08;
+    const dashSec = 0.24;
+    const intraGapSec = 0.08;  // Pause between dots/dashes in same letter
+    const letterGapSec = 0.24; // Pause between letters (' ')
+    const wordGapSec = 0.56;   // Pause between words ('/')
+
+    // 1. Build a timeline of sound & silence segments
+    const segments = [];
+    for (let i = 0; i < morse.length; i++) {
+        const ch = morse[i];
+        if (ch === ".") {
+        segments.push({ tone: true, duration: dotSec });
+        segments.push({ tone: false, duration: intraGapSec });
+        } else if (ch === "-") {
+        segments.push({ tone: true, duration: dashSec });
+        segments.push({ tone: false, duration: intraGapSec });
+        } else if (ch === " ") {
+        segments.push({ tone: false, duration: letterGapSec });
+        } else if (ch === "/") {
+        segments.push({ tone: false, duration: wordGapSec });
+        }
+    }
+
+    // 2. Calculate total audio samples and synthesize waveform
+    const totalSamples = Math.ceil(
+        segments.reduce((sum, seg) => sum + seg.duration * sampleRate, 0)
+    );
+    const samples = new Float32Array(totalSamples);
+    let offset = 0;
+
+    for (const seg of segments) {
+        const segSamples = Math.floor(seg.duration * sampleRate);
+        const fadeSamples = Math.min(Math.floor(0.005 * sampleRate), Math.floor(segSamples / 2));
+
+        for (let i = 0; i < segSamples && offset + i < totalSamples; i++) {
+        if (seg.tone) {
+            // Smooth 5ms fade-in/out prevents audio clicking
+            let env = 1;
+            if (i < fadeSamples) env = i / fadeSamples;
+            else if (i > segSamples - fadeSamples) env = (segSamples - i) / fadeSamples;
+
+            samples[offset + i] = Math.sin((2 * Math.PI * freq * i) / sampleRate) * 0.5 * env;
+        }
+        }
+        offset += segSamples;
+    }
+
+    // 3. Encode Float32 samples into a standard 16-bit PCM WAV file
+    const wavBlob = encodeWAV(samples, sampleRate);
+    const url = URL.createObjectURL(wavBlob);
+
+    // 4. Trigger automatic file download
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "morse-transmission.wav";
+    a.click();
+    URL.revokeObjectURL(url);
+    });
+
+    function encodeWAV(samples, sampleRate) {
+    const buffer = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(buffer);
+
+    const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+    };
+
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + samples.length * 2, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true);           // PCM chunk size
+    view.setUint16(20, 1, true);            // PCM format
+    view.setUint16(22, 1, true);            // Mono (1 channel)
+    view.setUint32(24, sampleRate, true);   // Sample rate
+    view.setUint32(28, sampleRate * 2, true); // Byte rate
+    view.setUint16(32, 2, true);            // Block align
+    view.setUint16(34, 16, true);           // 16-bit depth
+    writeStr(36, "data");
+    view.setUint32(40, samples.length * 2, true);
+
+    let pos = 44;
+    for (let i = 0; i < samples.length; i++, pos += 2) {
+        const s = Math.max(-1, Math.min(1, samples[i]));
+        view.setInt16(pos, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+    }
+
+    return new Blob([buffer], { type: "audio/wav" });
+    }
   </script>
 </body>
 </html>
