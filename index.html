@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Morse Code Telegraph Keyer</title>
-    <style>
+  <style>
     body {
       font-family: monospace;
       margin: 20px;
@@ -21,21 +21,30 @@
     }
 
     .meter-scale {
-      display: flex;
-      justify-content: space-between;
-      padding: 4px;
+        display: flex;
+        justify-content: space-between;
+        padding: 4px 8px;
+        position: relative;
+    }
+
+    .threshold-mark {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        font-weight: bold;
     }
 
     .needle {
-      width: 2px;
-      height: 60px;
-      background: red;
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      transform-origin: bottom center;
-      transform: rotate(-42deg);
-    }
+        width: 2px;
+        height: 60px;
+        background: red;
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform-origin: bottom center;
+        transform: rotate(-85deg);
+     }
+
 
     .lcd-screen {
       border: 1px solid black;
@@ -45,14 +54,14 @@
     }
 
     .morse-output {
-    min-height: 40px;
-    margin: 10px 0;
-    word-wrap: break-word;
-    white-space: pre-wrap;
+      min-height: 40px;
+      margin: 10px 0;
+      word-wrap: break-word;
+      white-space: pre-wrap;
     }
 
     .brand-badge {
-    margin-bottom: 10px;
+      margin-bottom: 10px;
     }
 
     /* button */
@@ -65,6 +74,8 @@
       border: 1px solid black;
       cursor: pointer;
       margin: 15px 0;
+      touch-action: manipulation;
+      user-select: none;
     }
 
     #red-btn:active,
@@ -74,60 +85,61 @@
 
     /* dark mode */
     body.dark {
-    background-color: #121212;
-    color: #e0e0e0;
+      background-color: #121212;
+      color: #e0e0e0;
     }
     body.dark .meter-face,
     body.dark .lcd-screen,
     body.dark #red-btn {
-    border-color: #888;
+      border-color: #888;
     }
+
     /* PORRDDDD */
     body.pord {
-    background-color: rgb(37, 186, 37);
-    color: #ffffff;
+      background-color: rgb(37, 186, 37);
+      color: #ffffff;
     }
     body.pord .meter-face,
     body.pord .lcd-screen,
     body.pord #red-btn {
-    border-color: #ffffff;
+      border-color: #ffffff;
     }
 
-    /*reference sheet*/
+    /* reference sheet */
     .ref-sheet {
-    margin-top: 15px;
-    width: 300px;
-    border: 1px solid black;
-    padding: 6px 10px;
+      margin-top: 15px;
+      width: 300px;
+      border: 1px solid black;
+      padding: 6px 10px;
     }
 
     .ref-sheet summary {
-    cursor: pointer;
+      cursor: pointer;
     }
 
     .ref-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-top: 10px;
-    padding-top: 8px;
-    border-top: 1px solid black;
-    font-size: 13px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid black;
+      font-size: 13px;
     }
 
     /* borders in dark and pord modes */
     body.dark .ref-sheet,
     body.dark .ref-grid {
-    border-color: #888;
+      border-color: #888;
     }
 
     body.pord .ref-sheet,
     body.pord .ref-grid {
-    border-color: #ffffff;
+      border-color: #ffffff;
     }
 
     button {
-    font-family: inherit;
+      font-family: inherit;
     }
   </style>
 </head>
@@ -139,7 +151,7 @@
       <div class="brand-badge">MORSE-KEYER</div>
       <div class="action-controls">
         <button class="hw-btn" id="copy-btn">COPY</button>
-        <button class="hw-btn danger" id="reset-btn">RESET</button>
+        <button class="hw-btn" id="wav-btn">EXPORT WAV</button>
         <button class="hw-btn" id="dark-btn">DARK MODE</button>
       </div>
     </div>
@@ -148,13 +160,10 @@
     <div class="meter-housing">
       <div class="meter-face">
         <div class="meter-scale">
-          <span>0</span>
-          <span>25</span>
-          <span>50</span>
-          <span>75</span>
-          <span>100W</span>
+            <span>DOT (.)</span>
+            <span class="threshold-mark">|</span>
+            <span>DASH (-)</span>
         </div>
-        <div class="meter-label">RF OUTPUT</div>
         <div class="needle" id="needle"></div>
         <div class="needle-pivot"></div>
       </div>
@@ -176,41 +185,42 @@
       </div>
     </div>
 
+    <div class="action-controls">
+      <button class="hw-btn" id="backspace-btn">BACKSPACE</button>
+      <button class="hw-btn" id="reset-btn">RESET</button>
+    </div>
+
     <!-- button -->
     <div class="control-deck">
       <div class="button-well">
         <button id="red-btn"><b>. / -</b></button>
       </div>
       <div class="footer-help">
-        Tap/Hold <kbd>Space</kbd> or the red button (short = <b>.</b>, long = <b>-</b>)<br>
-        Or type <kbd>.</kbd> and <kbd>-</kbd> directly. <kbd>Backspace</kbd> to delete
+        Press space bar or the red button (short = <b>.</b>, long = <b>-</b>)<br>
+        or type <kbd>.</kbd> and <kbd>-</kbd> directly. Backspace to delete
       </div>
     </div>
-    </div>
+  </div>
 
-    <!-- reference sheet -->
-    <details class="ref-sheet">
+  <!-- reference sheet -->
+  <details class="ref-sheet">
     <summary>REFERENCE CHEATSHEET</summary>
     <div class="ref-grid">
-        <div>A: .-</div>    <div>N: -.</div>    <div>0: -----</div>
-        <div>B: -...</div>  <div>O: ---</div>   <div>1: .----</div>
-        <div>C: -.-.</div>  <div>P: .--.</div>  <div>2: ..---</div>
-        <div>D: -..</div>   <div>Q: --.-</div>  <div>3: ...--</div>
-        <div>E: .</div>     <div>R: .-.</div>   <div>4: ....-</div>
-        <div>F: ..-.</div>  <div>S: ...</div>   <div>5: .....</div>
-        <div>G: --.</div>   <div>T: -</div>     <div>6: -....</div>
-        <div>H: ....</div>  <div>U: ..-</div>   <div>7: --...</div>
-        <div>I: ..</div>    <div>V: ...-</div>  <div>8: ---..</div>
-        <div>J: .---</div>  <div>W: .--</div>   <div>9: ----.</div>
-        <div>K: -.-</div>   <div>X: -..-</div>  <div></div>
-        <div>L: .-..</div>  <div>Y: -.--</div>  <div></div>
-        <div>M: --</div>    <div>Z: --..</div>  <div></div>
+      <div>A: .-</div>    <div>N: -.</div>    <div>0: -----</div>
+      <div>B: -...</div>  <div>O: ---</div>   <div>1: .----</div>
+      <div>C: -.-.</div>  <div>P: .--.</div>  <div>2: ..---</div>
+      <div>D: -..</div>   <div>Q: --.-</div>  <div>3: ...--</div>
+      <div>E: .</div>     <div>R: .-.</div>   <div>4: ....-</div>
+      <div>F: ..-.</div>  <div>S: ...</div>   <div>5: .....</div>
+      <div>G: --.</div>   <div>T: -</div>     <div>6: -....</div>
+      <div>H: ....</div>  <div>U: ..-</div>   <div>7: --...</div>
+      <div>I: ..</div>    <div>V: ...-</div>  <div>8: ---..</div>
+      <div>J: .---</div>  <div>W: .--</div>   <div>9: ----.</div>
+      <div>K: -.-</div>   <div>X: -..-</div>  <div></div>
+      <div>L: .-..</div>  <div>Y: -.--</div>  <div></div>
+      <div>M: --</div>    <div>Z: --..</div>  <div></div>
     </div>
-    </details>
-    
-    <div style="margin-top: 10px;">
-      <button class="hw-btn" id="wav-btn">EXPORT WAV</button>
-    </div>
+  </details>
 
   <script>
     const MORSE_MAP = {
@@ -225,16 +235,17 @@
     };
 
     // audio, timing
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let audioCtx = null;
     let activeOsc = null;
     let pressStart = 0;
     let letterTimer = null;
     let wordTimer = null;
+    let needleAnimFrame = null;
 
     // ms timing thresholds
-    const DASH_THRESHOLD = 140;   // Hold >= 140ms for dash, < 140ms for dot
-    const LETTER_GAP = 250;       // Pause 250ms to finish a letter
-    const WORD_GAP = 1000;        // Pause 1000ms to start a new word
+    const DASH_THRESHOLD = 140;   // hold >= 140ms for dash, < 140ms for dot
+    const LETTER_GAP = 250;       // pause 250ms to finish a letter
+    const WORD_GAP = 1000;        // pause 1000ms to start a new word
 
     // transmission state
     let rawMorse = "";
@@ -247,34 +258,54 @@
     const statusTextEl = document.getElementById("status-text");
     const morseOutputBox = document.getElementById("morse-output");
 
-    function setSignalActive(active) {
-      if (active) {
-        redBtn.classList.add("pressed");
-        const angle = 28 + Math.random() * 10;
-        needle.style.transform = `rotate(${angle}deg)`;
-        statusTextEl.textContent = "TRANSMITTING...";
-      } else {
-        redBtn.classList.remove("pressed");
-        needle.style.transform = "rotate(-42deg)";
-        statusTextEl.textContent = "READY";
+    // web audio
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    // dot dash threshold
+    function updateHoldNeedle() {
+    if (!activeOsc) return;
+    const elapsed = Date.now() - pressStart;
+    const progress = Math.min(elapsed / (DASH_THRESHOLD * 2), 1);
+    const angle = -85 + progress * 170;
+    needle.style.transform = `rotate(${angle}deg)`;
+    needleAnimFrame = requestAnimationFrame(updateHoldNeedle);
+    }
+
+    function setSignalActive(active) {
+    if (active) {
+        redBtn.classList.add("pressed");
+        statusTextEl.textContent = "TRANSMITTING...";
+        updateHoldNeedle();
+    } else {
+        redBtn.classList.remove("pressed");
+        cancelAnimationFrame(needleAnimFrame);
+        needle.style.transform = "rotate(-85deg)";
+        statusTextEl.textContent = "READY";
+    }
     }
 
     // morse to text
     function decodeMorse(morseStr) {
-  return morseStr
-    .trim()
-    .split(/\s*\/\s*/)
-    .filter(Boolean)
-    .map(word =>
-      word
-        .split(/\s+/)
+      return morseStr
+        .trim()
+        .split(/\s*\/\s*/)
         .filter(Boolean)
-        .map(code => MORSE_MAP[code] || "")
-        .join("")
-    )
-    .join(" ");
-}
+        .map(word =>
+          word
+            .split(/\s+/)
+            .filter(Boolean)
+            .map(code => MORSE_MAP[code] || "")
+            .join("")
+        )
+        .join(" ");
+    }
 
     function updateScreen() {
       morseTextEl.textContent = rawMorse.replace(/ /g, "  ");
@@ -284,26 +315,25 @@
 
     // spaces
     function scheduleGapTimers(includeWordTimer = true) {
-    clearTimeout(letterTimer);
-    clearTimeout(wordTimer);
+      clearTimeout(letterTimer);
+      clearTimeout(wordTimer);
 
-    letterTimer = setTimeout(() => {
+      letterTimer = setTimeout(() => {
         if (rawMorse.length > 0 && !rawMorse.endsWith(" ") && !rawMorse.endsWith("/ ")) {
-        rawMorse += " ";
-        updateScreen();
+          rawMorse += " ";
+          updateScreen();
         }
-    }, LETTER_GAP);
+      }, LETTER_GAP);
 
-    if (includeWordTimer) {
+      if (includeWordTimer) {
         wordTimer = setTimeout(() => {
-        if (rawMorse.endsWith(" ") && !rawMorse.endsWith("/ ")) {
+          if (rawMorse.endsWith(" ") && !rawMorse.endsWith("/ ")) {
             rawMorse += "/ ";
             updateScreen();
-        }
+          }
         }, WORD_GAP);
+      }
     }
-    }
-
 
     // hold
     function startKey() {
@@ -311,15 +341,20 @@
       clearTimeout(letterTimer);
       clearTimeout(wordTimer);
 
-      if (audioCtx.state === "suspended") audioCtx.resume();
+      ensureAudioContext();
       pressStart = Date.now();
-      setSignalActive(true);
 
       activeOsc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
       activeOsc.type = "sine";
       activeOsc.frequency.setValueAtTime(620, audioCtx.currentTime);
-      activeOsc.connect(audioCtx.destination);
-      activeOsc.start();
+      gain.gain.setValueAtTime(0.8, audioCtx.currentTime);
+
+      activeOsc.connect(gain);
+      gain.connect(audioCtx.destination);
+      activeOsc.start(0);
+
+      setSignalActive(true);
     }
 
     // release
@@ -340,7 +375,7 @@
       clearTimeout(letterTimer);
       clearTimeout(wordTimer);
 
-      if (audioCtx.state === "suspended") audioCtx.resume();
+      ensureAudioContext();
       const duration = symbol === "." ? 95 : 270;
 
       const osc = audioCtx.createOscillator();
@@ -350,20 +385,45 @@
       osc.start();
       osc.stop(audioCtx.currentTime + duration / 1000);
 
-      setSignalActive(true);
-      setTimeout(() => setSignalActive(false), duration);
+      redBtn.classList.add("pressed");
+      needle.style.transform = symbol === "." ? "rotate(-15deg)" : "rotate(30deg)";
+      statusTextEl.textContent = "TRANSMITTING...";
+
+      setTimeout(() => {
+        redBtn.classList.remove("pressed");
+        needle.style.transform = "rotate(-42deg)";
+        statusTextEl.textContent = "READY";
+      }, duration);
 
       rawMorse += symbol;
       updateScreen();
       scheduleGapTimers();
     }
 
+    // backspace
+    function handleBackspace() {
+      clearTimeout(letterTimer);
+      clearTimeout(wordTimer);
+
+      if (/\/\s*$/.test(rawMorse)) {
+        rawMorse = rawMorse.replace(/\s*\/\s*$/, " ");
+      } else {
+        rawMorse = rawMorse.slice(0, -1);
+      }
+
+      updateScreen();
+
+      if (rawMorse.length > 0) {
+        scheduleGapTimers(false);
+      }
+    }
+
     // mouse and touch controls
     redBtn.addEventListener("mousedown", startKey);
     redBtn.addEventListener("mouseup", stopKey);
     redBtn.addEventListener("mouseleave", stopKey);
-    redBtn.addEventListener("touchstart", (e) => { e.preventDefault(); startKey(); });
-    redBtn.addEventListener("touchend", (e) => { e.preventDefault(); stopKey(); });
+    redBtn.addEventListener("touchstart", (e) => { e.preventDefault(); startKey(); }, { passive: false });
+    redBtn.addEventListener("touchend", (e) => { e.preventDefault(); stopKey(); }, { passive: false });
 
     // keyboard controls
     document.addEventListener("keydown", (e) => {
@@ -375,17 +435,7 @@
       } else if (e.key === "." || e.key === "-") {
         playFixedSymbol(e.key);
       } else if (e.key === "Backspace") {
-        clearTimeout(letterTimer);
-        clearTimeout(wordTimer);
-        if (rawMorse.endsWith(" / ")) {
-          rawMorse = rawMorse.slice(0, -2);
-        } else {
-          rawMorse = rawMorse.slice(0, -1);
-        }
-        updateScreen();
-        if (rawMorse.length > 0) {
-            scheduleGapTimers();
-        }
+        handleBackspace();
       }
     });
 
@@ -395,6 +445,9 @@
         stopKey();
       }
     });
+
+    // mobile backspace button
+    document.getElementById("backspace-btn").addEventListener("click", handleBackspace);
 
     // reset
     document.getElementById("reset-btn").addEventListener("click", () => {
@@ -418,111 +471,103 @@
     const buttonLabels = ["DARK MODE", "PORD MODE", "LIGHT MODE"];
     let themeIndex = 0;
     document.getElementById("dark-btn").addEventListener("click", (e) => {
-    themeIndex = (themeIndex + 1) % themes.length;
-    document.body.classList.remove("dark", "pord");
-    if (themes[themeIndex] !== "light") {
+      themeIndex = (themeIndex + 1) % themes.length;
+      document.body.classList.remove("dark", "pord");
+      if (themes[themeIndex] !== "light") {
         document.body.classList.add(themes[themeIndex]);
-    }
-    e.target.textContent = buttonLabels[themeIndex];
+      }
+      e.target.textContent = buttonLabels[themeIndex];
     });
 
-    //audio export
+    // audio export
     document.getElementById("wav-btn").addEventListener("click", () => {
-    const morse = rawMorse.trim();
-    if (!morse) return;
-
-    const sampleRate = 44100;
-    const freq = 620; // Pitch in Hz
-
-    // Timing in seconds (matches your fast keyer feel)
-    const dotSec = 0.08;
-    const dashSec = 0.24;
-    const intraGapSec = 0.08;  // Pause between dots/dashes in same letter
-    const letterGapSec = 0.24; // Pause between letters (' ')
-    const wordGapSec = 0.56;   // Pause between words ('/')
-
-    // 1. Build a timeline of sound & silence segments
-    const segments = [];
-    for (let i = 0; i < morse.length; i++) {
+      const morse = rawMorse.trim();
+      if (!morse) return;
+      const sampleRate = 44100;
+      const freq = 620;
+      const dotSec = 0.08;
+      const dashSec = 0.24;
+      const intraGapSec = 0.08;
+      const letterGapSec = 0.24;
+      const wordGapSec = 0.56;
+      const segments = [];
+      for (let i = 0; i < morse.length; i++) {
         const ch = morse[i];
         if (ch === ".") {
-        segments.push({ tone: true, duration: dotSec });
-        segments.push({ tone: false, duration: intraGapSec });
+          segments.push({ tone: true, duration: dotSec });
+          segments.push({ tone: false, duration: intraGapSec });
         } else if (ch === "-") {
-        segments.push({ tone: true, duration: dashSec });
-        segments.push({ tone: false, duration: intraGapSec });
+          segments.push({ tone: true, duration: dashSec });
+          segments.push({ tone: false, duration: intraGapSec });
         } else if (ch === " ") {
-        segments.push({ tone: false, duration: letterGapSec });
+          segments.push({ tone: false, duration: letterGapSec });
         } else if (ch === "/") {
-        segments.push({ tone: false, duration: wordGapSec });
+          segments.push({ tone: false, duration: wordGapSec });
         }
-    }
-
-    // 2. Calculate total audio samples and synthesize waveform
-    const totalSamples = Math.ceil(
+      }
+      const totalSamples = Math.ceil(
         segments.reduce((sum, seg) => sum + seg.duration * sampleRate, 0)
-    );
-    const samples = new Float32Array(totalSamples);
-    let offset = 0;
+      );
+      const samples = new Float32Array(totalSamples);
+      let offset = 0;
 
-    for (const seg of segments) {
+      for (const seg of segments) {
         const segSamples = Math.floor(seg.duration * sampleRate);
         const fadeSamples = Math.min(Math.floor(0.005 * sampleRate), Math.floor(segSamples / 2));
 
         for (let i = 0; i < segSamples && offset + i < totalSamples; i++) {
-        if (seg.tone) {
-            // Smooth 5ms fade-in/out prevents audio clicking
+          if (seg.tone) {
             let env = 1;
             if (i < fadeSamples) env = i / fadeSamples;
             else if (i > segSamples - fadeSamples) env = (segSamples - i) / fadeSamples;
 
             samples[offset + i] = Math.sin((2 * Math.PI * freq * i) / sampleRate) * 0.5 * env;
-        }
+          }
         }
         offset += segSamples;
-    }
+      }
 
-    // 3. Encode Float32 samples into a standard 16-bit PCM WAV file
-    const wavBlob = encodeWAV(samples, sampleRate);
-    const url = URL.createObjectURL(wavBlob);
+      // wav
+      const wavBlob = encodeWAV(samples, sampleRate);
+      const url = URL.createObjectURL(wavBlob);
 
-    // 4. Trigger automatic file download
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "morse-transmission.wav";
-    a.click();
-    URL.revokeObjectURL(url);
+      // file download
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "morse-transmission.wav";
+      a.click();
+      URL.revokeObjectURL(url);
     });
 
     function encodeWAV(samples, sampleRate) {
-    const buffer = new ArrayBuffer(44 + samples.length * 2);
-    const view = new DataView(buffer);
+      const buffer = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buffer);
 
-    const writeStr = (offset, str) => {
+      const writeStr = (offset, str) => {
         for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-    };
+      };
 
-    writeStr(0, "RIFF");
-    view.setUint32(4, 36 + samples.length * 2, true);
-    writeStr(8, "WAVE");
-    writeStr(12, "fmt ");
-    view.setUint32(16, 16, true);           // PCM chunk size
-    view.setUint16(20, 1, true);            // PCM format
-    view.setUint16(22, 1, true);            // Mono (1 channel)
-    view.setUint32(24, sampleRate, true);   // Sample rate
-    view.setUint32(28, sampleRate * 2, true); // Byte rate
-    view.setUint16(32, 2, true);            // Block align
-    view.setUint16(34, 16, true);           // 16-bit depth
-    writeStr(36, "data");
-    view.setUint32(40, samples.length * 2, true);
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + samples.length * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, samples.length * 2, true);
 
-    let pos = 44;
-    for (let i = 0; i < samples.length; i++, pos += 2) {
+      let pos = 44;
+      for (let i = 0; i < samples.length; i++, pos += 2) {
         const s = Math.max(-1, Math.min(1, samples[i]));
         view.setInt16(pos, s < 0 ? s * 0x8000 : s * 0x7fff, true);
-    }
+      }
 
-    return new Blob([buffer], { type: "audio/wav" });
+      return new Blob([buffer], { type: "audio/wav" });
     }
   </script>
 </body>
