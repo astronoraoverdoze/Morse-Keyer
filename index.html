@@ -45,9 +45,10 @@
     }
 
     .morse-output {
-      min-height: 40px;
-      margin: 10px 0;
-      word-wrap: break-word;
+    min-height: 40px;
+    margin: 10px 0;
+    word-wrap: break-word;
+    white-space: pre-wrap;
     }
 
     /* button */
@@ -169,8 +170,8 @@
 
     // ms timing thresholds
     const DASH_THRESHOLD = 190;   // Hold >= 190ms for dash, < 190ms for dot
-    const LETTER_GAP = 550;       // Pause 550ms to finish a letter
-    const WORD_GAP = 1400;        // Pause 1400ms to start a new word
+    const LETTER_GAP = 380;       // Pause 380ms to finish a letter
+    const WORD_GAP = 1100;        // Pause 1100ms to start a new word
 
     // transmission state
     let rawMorse = "";
