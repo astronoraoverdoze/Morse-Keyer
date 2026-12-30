@@ -50,7 +50,7 @@
     word-wrap: break-word;
     white-space: pre-wrap;
     }
-    
+
     .brand-badge {
     margin-bottom: 10px;
     }
@@ -91,6 +91,43 @@
     body.pord .lcd-screen,
     body.pord #red-btn {
     border-color: #ffffff;
+    }
+
+    /*reference sheet*/
+    .ref-sheet {
+    margin-top: 15px;
+    width: 300px;
+    border: 1px solid black;
+    padding: 6px 10px;
+    }
+
+    .ref-sheet summary {
+    cursor: pointer;
+    }
+
+    .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid black;
+    font-size: 13px;
+    }
+
+    /* borders in dark and pord modes */
+    body.dark .ref-sheet,
+    body.dark .ref-grid {
+    border-color: #888;
+    }
+
+    body.pord .ref-sheet,
+    body.pord .ref-grid {
+    border-color: #ffffff;
+    }
+
+    button {
+    font-family: inherit;
     }
   </style>
 </head>
@@ -149,8 +186,28 @@
         Or type <kbd>.</kbd> and <kbd>-</kbd> directly. <kbd>Backspace</kbd> to delete
       </div>
     </div>
-  </div>
+    </div>
 
+    <!-- reference sheet -->
+    <details class="ref-sheet">
+    <summary>REFERENCE CHEATSHEET</summary>
+    <div class="ref-grid">
+        <div>A: .-</div>    <div>N: -.</div>    <div>0: -----</div>
+        <div>B: -...</div>  <div>O: ---</div>   <div>1: .----</div>
+        <div>C: -.-.</div>  <div>P: .--.</div>  <div>2: ..---</div>
+        <div>D: -..</div>   <div>Q: --.-</div>  <div>3: ...--</div>
+        <div>E: .</div>     <div>R: .-.</div>   <div>4: ....-</div>
+        <div>F: ..-.</div>  <div>S: ...</div>   <div>5: .....</div>
+        <div>G: --.</div>   <div>T: -</div>     <div>6: -....</div>
+        <div>H: ....</div>  <div>U: ..-</div>   <div>7: --...</div>
+        <div>I: ..</div>    <div>V: ...-</div>  <div>8: ---..</div>
+        <div>J: .---</div>  <div>W: .--</div>   <div>9: ----.</div>
+        <div>K: -.-</div>   <div>X: -..-</div>  <div></div>
+        <div>L: .-..</div>  <div>Y: -.--</div>  <div></div>
+        <div>M: --</div>    <div>Z: --..</div>  <div></div>
+    </div>
+    </details>
+    
   <script>
     const MORSE_MAP = {
       ".-": "A", "-...": "B", "-.-.": "C", "-..": "D", ".": "E",
