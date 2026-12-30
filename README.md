@@ -18,5 +18,5 @@ it is what it is
 
 **More info**
 - Hold >= 140ms for dash, < 140ms for dot
-- Pause 250ms to finish a letter
+- Pause 220ms to finish a letter
 - Pause 1000ms to start a new word
