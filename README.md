@@ -20,3 +20,4 @@ it is what it is
 - Hold >= 140ms for dash, < 140ms for dot
 - Pause 220ms to finish a letter
 - Pause 1000ms to start a new word
+- Inspired by https://www.perry.qa/morse
