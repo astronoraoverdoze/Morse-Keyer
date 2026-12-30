@@ -312,11 +312,14 @@
         clearTimeout(letterTimer);
         clearTimeout(wordTimer);
         if (rawMorse.endsWith(" / ")) {
-          rawMorse = rawMorse.slice(0, -3);
+          rawMorse = rawMorse.slice(0, -2);
         } else {
           rawMorse = rawMorse.slice(0, -1);
         }
         updateScreen();
+        if (rawMorse.length > 0) {
+            scheduleGapTimers();
+        }
       }
     });
 
