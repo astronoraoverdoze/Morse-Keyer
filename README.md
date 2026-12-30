@@ -14,6 +14,7 @@ it is what it is
 - Copy & reset: Copy your transmitted Morse code or clear the log anytime.
 - Backspace: backspace
 - Meter thing: see how long you've pressed (so it's clear if you're sending a . or -)
+- Audio download: download audio of what you sent
 
 **More info**
 - Hold >= 140ms for dash, < 140ms for dot
