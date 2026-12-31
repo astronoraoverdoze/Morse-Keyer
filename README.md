@@ -12,9 +12,12 @@ it is what it is
 - FIRE themes: Toggle between Light Mode, Dark Mode, and PORD MODE.
 - Reference cheatsheet: if you're a noob you might need this
 - Copy & reset: Copy your transmitted Morse code or clear the log anytime.
+- Share: share
 - Backspace: backspace
 - Meter thing: see how long you've pressed (so it's clear if you're sending a . or -)
 - Audio download: download audio of what you sent
+- Button can switch sides for easier phone use
+- info dropdown
 
 **More info**
 - Hold >= 140ms for dash, < 140ms for dot
