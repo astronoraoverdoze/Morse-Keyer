@@ -535,18 +535,17 @@
       setTimeout(() => (e.target.textContent = "COPY MORSE"), 1000);
     });
 
-        // light, dark, pord
+    // light, dark, pord
     const themes = ["light", "dark", "pord"];
     const buttonLabels = ["DARK MODE", "PORD MODE", "LIGHT MODE"];
     const pordOverlay = document.getElementById("pord-overlay");
     let themeIndex = 0;
+    let pordTimer = null;
 
     document.getElementById("dark-btn").addEventListener("click", (e) => {
+      clearTimeout(pordTimer);
       themeIndex = (themeIndex + 1) % themes.length;
       document.body.classList.remove("dark", "pord");
-      if (themes[themeIndex] !== "light") {
-        document.body.classList.add(themes[themeIndex]);
-      }
 
       if (themes[themeIndex] === "pord") {
         pordOverlay.classList.remove("fade-out");
@@ -554,6 +553,12 @@
         void pordOverlay.offsetWidth;
         pordOverlay.classList.add("fade-out");
         pordOverlay.style.opacity = "0";
+
+        pordTimer = setTimeout(() => {
+          document.body.classList.add("pord");
+        }, 500);
+      } else if (themes[themeIndex] !== "light") {
+        document.body.classList.add(themes[themeIndex]);
       }
 
       e.target.textContent = buttonLabels[themeIndex];
