@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Morse Code Telegraph Keyer</title>
+
   <style>
     body {
       font-family: monospace;
@@ -62,6 +63,8 @@
 
     .brand-badge {
       margin-bottom: 10px;
+      font-weight: bold;
+      font-size: 15px;
     }
 
     /* button */
@@ -163,6 +166,27 @@
     user-select: none;
     }
 
+  /* info dropdown */
+  .ref-info {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid black;
+    font-size: 13px;
+    line-height: 1.5;
+    }
+  .ref-info p {
+    margin: 0 0 6px 0;
+    }
+  .ref-info p:last-child {
+    margin-bottom: 0;
+    }
+  body.dark .ref-info {
+    border-color: #888;
+    }
+  body.pord .ref-info {
+    border-color: #ffffff;
+    }
+
   </style>
   </head>
   <body>
@@ -219,11 +243,16 @@
           <button id="red-btn"><b>. / -</b></button>
           <button id="hand-btn" aria-label="Switch button side">&gt;</button>
         </div>
-        <div class="footer-help">
-          Short/long press space bar or the red button <br>
-          or type <kbd>.</kbd> and <kbd>-</kbd> directly. <br>
-          Ensure ringer is on for sound on phone.
+        <details class="ref-sheet">
+        <summary>HOW TO USE / INFO</summary>
+        <div class="ref-info">
+          <p>Short/long press Space key or the red button, or type <b>.</b> and <b>-</b> directly on a keyboard.</p>
+          <p>Ensure ringer is on for sound on phone.</p>
+          <p>Share, copy, export WAV, and change theme using buttons on top.</p>
+          <p>Press <b>></b> to switch button to the other side.</p>
+          <p>Backspace to delete the last character, reset to clear all.</p>
         </div>
+      </details>
       </div>
     </div>
 
