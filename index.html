@@ -141,86 +141,111 @@
     button {
       font-family: inherit;
     }
+      .button-well {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 300px;
+    justify-content: flex-start;
+    }
+  .button-well.right-hand {
+    flex-direction: row-reverse;
+    }
+  #hand-btn {
+    font-size: 16px;
+    cursor: pointer;
+    }
+
+  /* no double tap zoom */
+    button {
+    font-family: inherit;
+    touch-action: manipulation;
+    user-select: none;
+    }
+
   </style>
-</head>
-<body>
+  </head>
+  <body>
 
-  <div class="device">
-    <!-- head -->
-    <div class="top-bar">
-      <div class="brand-badge">MORSE-KEYER</div>
+    <div class="device">
+      <!-- head -->
+      <div class="top-bar">
+        <div class="brand-badge">MORSE-KEYER</div>
+        <div class="action-controls">
+          <button class="hw-btn" id="share-btn">SHARE</button>
+          <button class="hw-btn" id="copy-btn">COPY MORSE</button>
+          <button class="hw-btn" id="wav-btn">EXPORT WAV</button>
+          <button class="hw-btn" id="dark-btn">DARK MODE</button>
+        </div>
+      </div>
+
+      <!-- meter -->
+      <div class="meter-housing">
+        <div class="meter-face">
+          <div class="meter-scale">
+              <span>DOT (.)</span>
+              <span class="threshold-mark">|</span>
+              <span>DASH (-)</span>
+          </div>
+          <div class="needle" id="needle"></div>
+          <div class="needle-pivot"></div>
+        </div>
+      </div>
+
+      <!-- output -->
+      <div class="lcd-bezel">
+        <div class="lcd-screen">
+          <div class="lcd-header">
+            <span>TRANSMISSION LOG</span>
+            <span id="status-text">READY</span>
+          </div>
+
+          <div class="morse-output" id="morse-output"><span id="morse-text"></span><span class="cursor"></span></div>
+
+          <div class="decoded-bar">
+            <span>TEXT: <span id="decoded-text"></span></span>
+          </div>
+        </div>
+      </div>
+
       <div class="action-controls">
-        <button class="hw-btn" id="copy-btn">COPY MORSE</button>
-        <button class="hw-btn" id="wav-btn">EXPORT WAV</button>
-        <button class="hw-btn" id="dark-btn">DARK MODE</button>
+        <button class="hw-btn" id="backspace-btn">BACKSPACE</button>
+        <button class="hw-btn" id="reset-btn">RESET</button>
       </div>
-    </div>
 
-    <!-- meter -->
-    <div class="meter-housing">
-      <div class="meter-face">
-        <div class="meter-scale">
-            <span>DOT (.)</span>
-            <span class="threshold-mark">|</span>
-            <span>DASH (-)</span>
+      <!-- button -->
+      <div class="control-deck">
+        <div class="button-well" id="button-well">
+          <button id="red-btn"><b>. / -</b></button>
+          <button id="hand-btn" aria-label="Switch button side">&gt;</button>
         </div>
-        <div class="needle" id="needle"></div>
-        <div class="needle-pivot"></div>
-      </div>
-    </div>
-
-    <!-- output -->
-    <div class="lcd-bezel">
-      <div class="lcd-screen">
-        <div class="lcd-header">
-          <span>TRANSMISSION LOG</span>
-          <span id="status-text">READY</span>
-        </div>
-
-        <div class="morse-output" id="morse-output"><span id="morse-text"></span><span class="cursor"></span></div>
-
-        <div class="decoded-bar">
-          <span>TEXT: <span id="decoded-text"></span></span>
+        <div class="footer-help">
+          Short/long press space bar or the red button <br>
+          or type <kbd>.</kbd> and <kbd>-</kbd> directly. <br>
+          Ensure ringer is on for sound on phone.
         </div>
       </div>
     </div>
 
-    <div class="action-controls">
-      <button class="hw-btn" id="backspace-btn">BACKSPACE</button>
-      <button class="hw-btn" id="reset-btn">RESET</button>
-    </div>
-
-    <!-- button -->
-    <div class="control-deck">
-      <div class="button-well">
-        <button id="red-btn"><b>. / -</b></button>
+    <!-- reference sheet -->
+    <details class="ref-sheet">
+      <summary>REFERENCE CHEATSHEET</summary>
+      <div class="ref-grid">
+        <div>A: .-</div>    <div>N: -.</div>    <div>0: -----</div>
+        <div>B: -...</div>  <div>O: ---</div>   <div>1: .----</div>
+        <div>C: -.-.</div>  <div>P: .--.</div>  <div>2: ..---</div>
+        <div>D: -..</div>   <div>Q: --.-</div>  <div>3: ...--</div>
+        <div>E: .</div>     <div>R: .-.</div>   <div>4: ....-</div>
+        <div>F: ..-.</div>  <div>S: ...</div>   <div>5: .....</div>
+        <div>G: --.</div>   <div>T: -</div>     <div>6: -....</div>
+        <div>H: ....</div>  <div>U: ..-</div>   <div>7: --...</div>
+        <div>I: ..</div>    <div>V: ...-</div>  <div>8: ---..</div>
+        <div>J: .---</div>  <div>W: .--</div>   <div>9: ----.</div>
+        <div>K: -.-</div>   <div>X: -..-</div>  <div></div>
+        <div>L: .-..</div>  <div>Y: -.--</div>  <div></div>
+        <div>M: --</div>    <div>Z: --..</div>  <div></div>
       </div>
-      <div class="footer-help">
-        Press space bar or the red button (short = <b>.</b>, long = <b>-</b>)<br>
-        or type <kbd>.</kbd> and <kbd>-</kbd> directly. Backspace to delete
-      </div>
-    </div>
-  </div>
-
-  <!-- reference sheet -->
-  <details class="ref-sheet">
-    <summary>REFERENCE CHEATSHEET</summary>
-    <div class="ref-grid">
-      <div>A: .-</div>    <div>N: -.</div>    <div>0: -----</div>
-      <div>B: -...</div>  <div>O: ---</div>   <div>1: .----</div>
-      <div>C: -.-.</div>  <div>P: .--.</div>  <div>2: ..---</div>
-      <div>D: -..</div>   <div>Q: --.-</div>  <div>3: ...--</div>
-      <div>E: .</div>     <div>R: .-.</div>   <div>4: ....-</div>
-      <div>F: ..-.</div>  <div>S: ...</div>   <div>5: .....</div>
-      <div>G: --.</div>   <div>T: -</div>     <div>6: -....</div>
-      <div>H: ....</div>  <div>U: ..-</div>   <div>7: --...</div>
-      <div>I: ..</div>    <div>V: ...-</div>  <div>8: ---..</div>
-      <div>J: .---</div>  <div>W: .--</div>   <div>9: ----.</div>
-      <div>K: -.-</div>   <div>X: -..-</div>  <div></div>
-      <div>L: .-..</div>  <div>Y: -.--</div>  <div></div>
-      <div>M: --</div>    <div>Z: --..</div>  <div></div>
-    </div>
-  </details>
+    </details>
 
   <script>
     const MORSE_MAP = {
@@ -244,7 +269,7 @@
 
     // ms timing thresholds
     const DASH_THRESHOLD = 140;   // hold >= 140ms for dash, < 140ms for dot
-    const LETTER_GAP = 220;       // pause 250ms to finish a letter
+    const LETTER_GAP = 220;       // pause 230ms to finish a letter
     const WORD_GAP = 1000;        // pause 1000ms to start a new word
 
     // transmission state
@@ -400,23 +425,19 @@
       scheduleGapTimers();
     }
 
-    // backspace
-    function handleBackspace() {
-      clearTimeout(letterTimer);
-      clearTimeout(wordTimer);
+    //backspace
+      function handleBackspace() {
+    clearTimeout(letterTimer);
+    clearTimeout(wordTimer);
 
-      if (/\/\s*$/.test(rawMorse)) {
-        rawMorse = rawMorse.replace(/\s*\/\s*$/, " ");
-      } else {
-        rawMorse = rawMorse.slice(0, -1);
-      }
-
-      updateScreen();
-
-      if (rawMorse.length > 0) {
-        scheduleGapTimers(false);
-      }
+    if (/\/\s*$/.test(rawMorse)) {
+      rawMorse = rawMorse.replace(/\s*\/\s*$/, " ");
+    } else {
+      rawMorse = rawMorse.slice(0, -1);
     }
+
+    updateScreen();
+  }
 
     // mouse and touch controls
     redBtn.addEventListener("mousedown", startKey);
@@ -462,8 +483,8 @@
       const textToCopy = rawMorse.trim();
       if (!textToCopy) return;
       navigator.clipboard.writeText(textToCopy);
-      e.target.textContent = "COPIED!";
-      setTimeout(() => (e.target.textContent = "COPY"), 1000);
+      e.target.textContent = "MORSE COPIED!";
+      setTimeout(() => (e.target.textContent = "COPY MORSE"), 1000);
     });
 
     // light, dark, pord
@@ -569,6 +590,33 @@
 
       return new Blob([buffer], { type: "audio/wav" });
     }
+
+    const buttonWell = document.getElementById("button-well");
+    const handBtn = document.getElementById("hand-btn");
+
+    handBtn.addEventListener("click", () => {
+      buttonWell.classList.toggle("right-hand");
+      const isRight = buttonWell.classList.contains("right-hand");
+      handBtn.textContent = isRight ? "<" : ">";
+    });
+
+    //share
+    document.getElementById("share-btn").addEventListener("click", async (e) => {
+      const morse = rawMorse.trim();
+      if (!morse) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            text: morse
+          });
+        } catch (err) {
+        }
+      } else {
+        navigator.clipboard.writeText(morse);
+        e.target.textContent = "COPIED!";
+        setTimeout(() => (e.target.textContent = "SHARE"), 1000);
+      }
+    });
   </script>
 </body>
 </html>
