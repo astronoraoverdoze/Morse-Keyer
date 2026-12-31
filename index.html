@@ -483,7 +483,7 @@
       const textToCopy = rawMorse.trim();
       if (!textToCopy) return;
       navigator.clipboard.writeText(textToCopy);
-      e.target.textContent = "MORSE COPIED!";
+      e.target.textContent = "COPIED!";
       setTimeout(() => (e.target.textContent = "COPY MORSE"), 1000);
     });
 
