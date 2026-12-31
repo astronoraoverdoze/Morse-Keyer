@@ -187,9 +187,28 @@
     border-color: #ffffff;
     }
 
+    #pord-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    object-position: left center;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  #pord-overlay.fade-out {
+    opacity: 0;
+    transition: opacity 2s ease-out 0.5s;
+  }
+
   </style>
   </head>
   <body>
+    <img id="pord-overlay" src="pordoverlay.png" alt="PORD">
 
     <div class="device">
       <!-- head -->
@@ -516,16 +535,27 @@
       setTimeout(() => (e.target.textContent = "COPY MORSE"), 1000);
     });
 
-    // light, dark, pord
+        // light, dark, pord
     const themes = ["light", "dark", "pord"];
     const buttonLabels = ["DARK MODE", "PORD MODE", "LIGHT MODE"];
+    const pordOverlay = document.getElementById("pord-overlay");
     let themeIndex = 0;
+
     document.getElementById("dark-btn").addEventListener("click", (e) => {
       themeIndex = (themeIndex + 1) % themes.length;
       document.body.classList.remove("dark", "pord");
       if (themes[themeIndex] !== "light") {
         document.body.classList.add(themes[themeIndex]);
       }
+
+      if (themes[themeIndex] === "pord") {
+        pordOverlay.classList.remove("fade-out");
+        pordOverlay.style.opacity = "1";
+        void pordOverlay.offsetWidth;
+        pordOverlay.classList.add("fade-out");
+        pordOverlay.style.opacity = "0";
+      }
+
       e.target.textContent = buttonLabels[themeIndex];
     });
 
@@ -646,6 +676,7 @@
         setTimeout(() => (e.target.textContent = "SHARE"), 1000);
       }
     });
+    
   </script>
 </body>
 </html>
